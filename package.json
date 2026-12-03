@@ -1,0 +1,14 @@
+{
+  "name": "ohlc-bar-matching-engine",
+  "version": "1.0.0",
+  "description": "Minimalist zero-dependency JavaScript intrabar matching engine for historical OHLC candlestick replay (limit, stop, TP/SL, gap fills, and isolated/cross liquidation).",
+  "type": "module",
+  "main": "./src/engine.mjs",
+  "exports": { ".": "./src/engine.mjs" },
+  "keywords": ["matching-engine", "backtesting", "candlesticks", "ohlc", "paper-trading", "kline-trainer", "perpetual-futures"],
+  "homepage": "https://holdwins.com/en/kline/",
+  "repository": { "type": "git", "url": "https://github.com/dalangdalang934/ohlc-bar-matching-engine.git" },
+  "author": "HoldWins (https://holdwins.com)",
+  "license": "MIT",
+  "engines": { "node": ">=18.0.0" }
+}

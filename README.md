@@ -1,0 +1,43 @@
+# ohlc-bar-matching-engine
+
+Minimalist, zero-dependency JavaScript intrabar matching engine (~100 LOC) for **historical OHLC candlestick replay** and paper-trading simulators: handles limit/stop orders, take-profit / stop-loss priority, opening price gaps (`prevClose → open`), and isolated/cross forced liquidation.
+
+- **Play Live in Browser (English)**: [Historical Kline Candlesticks Trainer (`holdwins.com/en/kline/`)](https://holdwins.com/en/kline/)
+- **在线盲盘实战训练（中文）**: [K 线盘感训练器 (`holdwins.com/kline/`)](https://holdwins.com/kline/)
+
+---
+
+## The Intrabar Ordering Problem
+
+Historical candlestick APIs provide only `[open, high, low, close]` without tick timestamps. When a single candle spans both a long position's Take-Profit and Stop-Loss (or crosses multiple resting orders across an opening gap), a deterministic path and priority rule is required:
+
+1. **Gap Segment (`prevClose → open`)**: Every resting trigger crossed between the prior close and the new open executes at `open` without advancing the cursor past subsequent resting orders in the same gap.
+2. **Intrabar Path**:
+   - Bullish bar (`close >= open`): `open → low → high → close`
+   - Bearish bar (`close < open`): `open → high → low → close`
+3. **Trigger Priority**: Distance-first along each segment; ties place Stop-Loss ahead of Liquidation so valid protective stops fire before forced liquidation.
+
+## Quick Start
+
+```js
+import { createAccount, fill, processBar } from './src/engine.mjs';
+
+const acct = createAccount({ wallet: 10000, leverage: 10, mode: 'isolated' });
+fill(acct, { side: 'buy', qty: 0.1, price: 100000, liquidity: 'taker' });
+acct.pos.tp = 103000;
+acct.pos.sl = 96000;
+
+processBar(acct, { o: 100000, h: 104200, l: 98500, c: 103500 }, 100000);
+console.log(acct);
+```
+
+## Related Open Tools & Guides
+
+- [Kline Candlesticks Trainer (EN)](https://holdwins.com/en/kline/) · [K 线盘感训练器（中文）](https://holdwins.com/kline/)
+- [Crypto Volume Profile & Chip Distribution](https://holdwins.com/chip-distribution/)
+- [Perpetual Futures Liquidation Calculator](https://holdwins.com/en/futures-calculator/) · [合约计算器](https://holdwins.com/futures-calculator/)
+- [Stop-Loss & Take-Profit Guide](https://holdwins.com/en/guides/binance-stop-loss-take-profit/) · [止盈止损设置教程](https://holdwins.com/guides/binance-stop-loss-take-profit/)
+
+## License
+
+MIT © [HoldWins](https://holdwins.com)
