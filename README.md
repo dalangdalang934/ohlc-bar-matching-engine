@@ -1,9 +1,26 @@
 # ohlc-bar-matching-engine
 
-Minimalist, zero-dependency JavaScript intrabar matching engine (~100 LOC) for **historical OHLC candlestick replay** and paper-trading simulators: handles limit/stop orders, take-profit / stop-loss priority, opening price gaps (`prevClose → open`), and isolated/cross forced liquidation.
+Minimalist, zero-dependency **Python** & **JavaScript** intrabar matching engine (~100 LOC) for **historical OHLC candlestick replay** and paper-trading simulators: handles limit/stop orders, take-profit / stop-loss priority, opening price gaps (`prevClose → open`), and isolated/cross forced liquidation.
 
 - **Play Live in Browser (English)**: [Historical Kline Candlesticks Trainer (`holdwins.com/en/kline/`)](https://holdwins.com/en/kline/)
 - **在线盲盘实战训练（中文）**: [K 线盘感训练器 (`holdwins.com/kline/`)](https://holdwins.com/kline/)
+
+---
+
+## Python Installation & Quick Start
+
+```bash
+pip install ohlc-bar-matching-engine
+```
+
+```python
+from ohlc_bar_matching_engine import create_account, fill, process_bar
+
+acct = create_account(wallet=10000, leverage=10, mode="isolated")
+fill(acct, side="buy", qty=0.1, price=100000)
+acct["pos"]["tp"] = 105000
+process_bar(acct, {"o": 100500, "l": 99800, "h": 105500, "c": 104000}, prev_close=100000)
+```
 
 ---
 
