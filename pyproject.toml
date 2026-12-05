@@ -1,6 +1,6 @@
 [project]
 name = "ohlc-bar-matching-engine"
-version = "1.0.0"
+version = "1.1.0"
 description = "Zero-dependency USDⓈ-M perpetual OHLC bar-replay matching engine: market/limit/stop orders, TP/SL, gap execution, and isolated/cross forced liquidation."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -29,6 +29,7 @@ classifiers = [
 ]
 
 [project.urls]
+"Go Reference (pkg.go.dev)" = "https://pkg.go.dev/github.com/dalangdalang934/ohlc-bar-matching-engine"
 Homepage = "https://holdwins.com/en/kline/"
 "Live Kline Trainer (EN)" = "https://holdwins.com/en/kline/"
 "K 线盘感训练器 (中文)" = "https://holdwins.com/kline/"

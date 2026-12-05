@@ -1,6 +1,6 @@
 {
   "name": "ohlc-bar-matching-engine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Minimalist zero-dependency JavaScript intrabar matching engine for historical OHLC candlestick replay (limit, stop, TP/SL, gap fills, and isolated/cross liquidation).",
   "type": "module",
   "main": "./src/engine.mjs",

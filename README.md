@@ -58,3 +58,21 @@ console.log(acct);
 ## License
 
 MIT © [HoldWins](https://holdwins.com)
+
+---
+
+## Go Module Installation (`pkg.go.dev`)
+
+```bash
+go get github.com/dalangdalang934/ohlc-bar-matching-engine@latest
+```
+
+```go
+import "matching" // github.com/dalangdalang934/ohlc-bar-matching-engine
+
+acct := matching.NewAccount(10000, 20, "isolated")
+acct.ProcessBar(matching.Bar{O: 95000, H: 96200, L: 94500, C: 95800}, 95000)
+```
+
+- **Go Module (`pkg.go.dev`)**: [https://pkg.go.dev/github.com/dalangdalang934/ohlc-bar-matching-engine](https://pkg.go.dev/github.com/dalangdalang934/ohlc-bar-matching-engine)
+- **Liquidation & Margin Modes**: [Isolated vs Cross Margin Guide](https://holdwins.com/guides/isolated-vs-cross-margin/) · [What Is Liquidation?](https://holdwins.com/guides/what-is-liquidation/)
