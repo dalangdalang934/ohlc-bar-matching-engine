@@ -1,0 +1,36 @@
+{
+  "title": "ohlc-bar-matching-engine v1.1.1: Deterministic Intrabar OHLC Order Matching, Replay Backtesting & Forex Margin Math",
+  "upload_type": "software",
+  "description": "<p>Minimalist deterministic intrabar OHLC order matching engine for historical candlestick replay, limit/stop triggers, opening gap fills, conservative stop-loss/take-profit priority, and 100x FX / perpetual margin simulation.</p><p><strong>Interactive Browser Applications:</strong></p><ul><li><a href=\"https://holdwins.com/en/kline/\">Historical Candlestick Replay Trainer (EN)</a> · <a href=\"https://holdwins.com/kline/\">K 线盘感训练器</a></li><li><a href=\"https://holdwins.com/en/forex-calculator/\">24/7 Forex Pip, Margin &amp; 100x Liquidation Calculator</a> · <a href=\"https://holdwins.com/zh-tw/forex-calculator/\">外匯點值與強平計算機</a></li><li><a href=\"https://holdwins.com/en/2fa/\">100% Local Browser WebCrypto RFC-6238 2FA / TOTP Generator</a></li></ul>",
+  "creators": [
+    {
+      "name": "HoldWins Quant Engineering"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "order matching engine",
+    "OHLC backtesting",
+    "candlestick replay",
+    "forex pip calculator",
+    "algorithmic trading"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://holdwins.com/en/kline/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/en/forex-calculator/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/en/2fa/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://www.npmjs.com/package/ohlc-bar-matching-engine",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
