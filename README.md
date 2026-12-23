@@ -75,4 +75,7 @@ acct.ProcessBar(matching.Bar{O: 95000, H: 96200, L: 94500, C: 95800}, 95000)
 ```
 
 - **Go Module (`pkg.go.dev`)**: [https://pkg.go.dev/github.com/dalangdalang934/ohlc-bar-matching-engine](https://pkg.go.dev/github.com/dalangdalang934/ohlc-bar-matching-engine)
-- **Liquidation & Margin Modes**: [Isolated vs Cross Margin Guide](https://holdwins.com/guides/isolated-vs-cross-margin/) · [What Is Liquidation?](https://holdwins.com/guides/what-is-liquidation/)
+- **Interactive Blind Historical Replay & Stress Scenarios**:
+  - Randomized 30-market replay terminal: [HoldWins Kline Trainer (EN)](https://holdwins.com/en/kline/) · [K 线盘感盲测训练器 (ZH)](https://holdwins.com/kline/)
+  - Reproducible 600-candle historical volatility benchmarks: [52.1% De-Leveraging Crash (1H)](https://holdwins.com/en/kline/#g=KjsvMSQtOl1ZB0IVBAYMFFg&c=2145) · [+162% Breakout Squeeze (4H)](https://holdwins.com/en/kline/#g=OyAgMSQtOl1cB0IXR10ZFFg&c=1860) · [103.1% Two-Sided Wick Regime (1H)](https://holdwins.com/en/kline/#g=LCArISI6KidGXgRKBARcGw9f&c=2480)
+- **Liquidation & Margin Modes**: [Isolated vs Cross Margin Guide](https://holdwins.com/guides/isolated-vs-cross-margin/) · [What Is Liquidation?](https://holdwins.com/guides/what-is-liquidation/) · [Replay Benchmark Notes](https://crypto-quant-notes.pages.dev/historical-ohlc-blind-replay-benchmarks)
