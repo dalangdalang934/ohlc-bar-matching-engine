@@ -53,7 +53,7 @@ console.log(acct);
 - [Kline Candlesticks Trainer (EN)](https://holdwins.com/en/kline/) · [K 线盘感训练器（中文）](https://holdwins.com/kline/)
 - [Crypto Volume Profile & Chip Distribution](https://holdwins.com/chip-distribution/)
 - [Perpetual Futures Liquidation Calculator](https://holdwins.com/en/futures-calculator/) · [合约计算器](https://holdwins.com/futures-calculator/)
-- [Stop-Loss & Take-Profit Guide](https://holdwins.com/en/guides/binance-stop-loss-take-profit/) · [止盈止损设置教程](https://holdwins.com/guides/binance-stop-loss-take-profit/)
+- [止盈止损设置教程](https://holdwins.com/guides/binance-stop-loss-take-profit/) · [Exchange Fee Rebate Calculator (EN)](https://holdwins.com/en/exchange-rebates/)
 
 ## License
 
