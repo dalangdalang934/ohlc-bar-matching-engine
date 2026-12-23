@@ -1,11 +1,20 @@
 // Package matching implements a minimalist deterministic intrabar OHLC matching engine
 // for historical candlestick replay, limit/stop orders, inter-bar opening gaps,
-// take-profit/stop-loss execution priority, and isolated/cross forced liquidation.
+// take-profit/stop-loss execution priority, equity-curve max drawdown, and
+// isolated/cross forced liquidation.
 //
-// Live interactive historical candlestick replay trainers:
-//   - https://holdwins.com/en/kline/ (English Kline Trainer)
-//   - https://holdwins.com/kline/ (K 线盘感训练器)
-//   - https://holdwins.com/en/futures-calculator/
+// Live interactive blind historical candlestick replay & risk calculators:
+//   - https://holdwins.com/kline/ (K 线盘感盲测训练器：战绩海报与同局 PK)
+//   - https://holdwins.com/en/kline/ (English Blind Historical Kline Trainer)
+//   - https://holdwins.com/forex-calculator/ (币安 24/7 外汇点值与 100 倍强平计算器)
+//   - https://holdwins.com/zh-tw/forex-calculator/ (外匯點值與保證金強平計算機)
+//   - https://holdwins.com/en/forex-calculator/ (24/7 Forex Pip & 100x Liquidation Calculator)
+//   - https://holdwins.com/crypto-price/bnb/ (1 BNB 等于多少人民币换算器)
+//   - https://holdwins.com/crypto-price/xrp/ (1 XRP 等于多少人民币换算器)
+//   - https://holdwins.com/crypto-price/pepe/ (100 万 PEPE 等于多少人民币换算器)
+//   - https://holdwins.com/zh-tw/crypto-price/eth/ (1 ETH 換多少台幣計算機)
+//   - https://holdwins.com/zh-tw/crypto-price/sol/ (1 SOL 換多少台幣計算機)
+//   - https://holdwins.com/zh-tw/crypto-price/bnb/ (1 BNB 換多少台幣計算機)
 package matching
 
 import (
@@ -281,4 +290,26 @@ func (a *Account) ProcessBar(bar Bar, prevClose float64) {
 			}
 		}
 	}
+}
+
+
+// MaxDrawdownPct computes peak-to-trough percentage drawdown (0..100) across an equity curve.
+func MaxDrawdownPct(curve []float64) float64 {
+	if len(curve) < 2 {
+		return 0
+	}
+	peak := curve[0]
+	maxDD := 0.0
+	for _, eq := range curve {
+		if eq > peak {
+			peak = eq
+		}
+		if peak > 0 {
+			dd := ((peak - eq) / peak) * 100.0
+			if dd > maxDD {
+				maxDD = dd
+			}
+		}
+	}
+	return math.Min(100, math.Max(0, maxDD))
 }
